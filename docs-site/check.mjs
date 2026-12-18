@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url'
 
 var siteDir = path.dirname(fileURLToPath(import.meta.url))
 var projectDir = path.resolve(siteDir, '..')
+var version = JSON.parse(fs.readFileSync(path.join(projectDir, 'package.json'), 'utf8')).version
 
 function read (base, name) {
   var file = path.join(base, name)
@@ -63,7 +64,7 @@ var packageMetadata = JSON.parse(site['package-meta.json'])
 var canonical = 'https://alexandro.net/docs/vanilla/lockfile/'
 
 assert(packageMetadata.name === '@stackline/lockfile', 'package metadata identity is wrong')
-assert(packageMetadata.version === '1.0.8', 'package metadata version is wrong')
+assert(packageMetadata.version === version, 'package metadata version is wrong')
 assert(packageMetadata.runtimeFloor === 'Node.js 14.17.0', 'package metadata runtime floor is wrong')
 assert(packageMetadata.moduleFormat === 'CommonJS', 'package metadata module format is wrong')
 assert(packageMetadata.productionDependencies === 1, 'package metadata production dependency count is wrong')
@@ -81,8 +82,8 @@ includesAll(visibleHtml, [
   'role="img"',
   'aria-label="Acquire creates a zero-byte file',
   '<caption>',
-  'npm install @stackline/lockfile@1.0.8',
-  'npm install lockfile@npm:@stackline/lockfile@1.0.8',
+  'npm install @stackline/lockfile@' + version,
+  'npm install lockfile@npm:@stackline/lockfile@' + version,
   'Node.js ≥14.17',
   'TypeScript declarations',
   'non-<code>ENOENT</code>',
@@ -109,7 +110,7 @@ assert(jsonLdMatch, 'index.html is missing JSON-LD')
 var jsonLd = JSON.parse(jsonLdMatch[1])
 assert(jsonLd['@type'] === 'SoftwareSourceCode', 'JSON-LD type must be SoftwareSourceCode')
 assert(jsonLd.name === '@stackline/lockfile', 'JSON-LD package identity is wrong')
-assert(jsonLd.version === '1.0.8', 'JSON-LD package version is wrong')
+assert(jsonLd.version === version, 'JSON-LD package version is wrong')
 assert(jsonLd.url === canonical, 'JSON-LD canonical URL is wrong')
 
 includesAll(css, [
@@ -147,9 +148,9 @@ locations.forEach(function (location) {
 
 ;[llms, llmsFull].forEach(function (value, index) {
   includesAll(value, [
-    '@stackline/lockfile@1.0.8',
+    '@stackline/lockfile@' + version,
     'lockfile@1.0.4',
-    'npm install lockfile@npm:@stackline/lockfile@1.0.8',
+    'npm install lockfile@npm:@stackline/lockfile@' + version,
     'Node.js >=14.17',
     canonical,
     'ENOENT',
@@ -159,8 +160,8 @@ locations.forEach(function (location) {
 })
 
 includesAll(docs['README.md'], [
-  'npm install @stackline/lockfile@1.0.8',
-  'npm install lockfile@npm:@stackline/lockfile@1.0.8',
+  'npm install @stackline/lockfile@' + version,
+  'npm install lockfile@npm:@stackline/lockfile@' + version,
   'six-method API',
   'Node.js `>=14.17`',
   'First-party declarations',

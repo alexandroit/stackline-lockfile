@@ -4,6 +4,7 @@ var assert = require('assert')
 var fs = require('fs')
 var os = require('os')
 var path = require('path')
+var releaseVersion = require(path.resolve(__dirname, '..', 'package.json')).version
 var spawnSync = require('child_process').spawnSync
 var pathToFileURL = require('url').pathToFileURL
 
@@ -44,7 +45,7 @@ var lockfile = require(packageRoot)
 var deepEntry = require(path.join(packageRoot, 'lockfile.js'))
 var metadata = require(path.join(packageRoot, 'package.json'))
 assert.strictEqual(metadata.name, '@stackline/lockfile')
-assert.strictEqual(metadata.version, '1.0.8')
+assert.strictEqual(metadata.version, releaseVersion)
 assert.strictEqual(metadata.engines.node, '>=14.17')
 // Installing the tarball as a dependency must not install its modern build tools.
 // This keeps the Node 14 runtime matrix independent of the Node 20+ Yarn CLI.

@@ -5,11 +5,12 @@ const crypto = require('crypto')
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
+const releaseVersion = require(path.resolve(__dirname, '..', 'package.json')).version
 const { execFileSync } = require('child_process')
 
 const root = path.resolve(__dirname, '..')
 const destination = path.join(root, 'release-candidate')
-const expectedName = 'stackline-lockfile-1.0.8.tgz'
+const expectedName = 'stackline-lockfile-' + releaseVersion + '.tgz'
 const finalPath = path.join(destination, expectedName)
 
 fs.mkdirSync(destination, { recursive: true })
@@ -30,7 +31,7 @@ const inventory = execFileSync('tar', ['-tzf', finalPath], { encoding: 'utf8' })
 const manifest = {
   schema: 'stackline-release-artifact-v1',
   package: '@stackline/lockfile',
-  version: '1.0.8',
+  version: releaseVersion,
   filename: expectedName,
   bytes: bytes.length,
   sha1: hash(bytes, 'sha1'),

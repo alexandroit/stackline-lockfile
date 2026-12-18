@@ -4,6 +4,7 @@ const assert = require('assert')
 const crypto = require('crypto')
 const fs = require('fs')
 const path = require('path')
+const releaseVersion = require(path.resolve(__dirname, '..', 'package.json')).version
 const { execFileSync } = require('child_process')
 
 const tarball = process.argv[2]
@@ -32,7 +33,7 @@ assert.deepStrictEqual(inventory, expected)
 
 const packed = JSON.parse(execFileSync('tar', ['-xOzf', absolute, 'package/package.json'], { encoding: 'utf8' }))
 assert.strictEqual(packed.name, '@stackline/lockfile')
-assert.strictEqual(packed.version, '1.0.8')
+assert.strictEqual(packed.version, releaseVersion)
 assert.strictEqual(packed.main, 'lockfile.js')
 assert.strictEqual(packed.types, 'lockfile.d.ts')
 

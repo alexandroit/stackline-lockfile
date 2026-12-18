@@ -7,6 +7,7 @@ const http = require('http')
 const https = require('https')
 const os = require('os')
 const path = require('path')
+const releaseVersion = require(path.resolve(__dirname, '..', 'package.json')).version
 const { spawn } = require('child_process')
 
 const tarball = process.argv[2]
@@ -25,19 +26,19 @@ const server = http.createServer((request, response) => {
   try { decoded = decodeURIComponent(raw) } catch (_) {}
 
   if (decoded === '/@stackline/lockfile') {
-    const tarballUrl = `http://127.0.0.1:${server.address().port}/@stackline/lockfile/-/stackline-lockfile-1.0.8.tgz`
+    const tarballUrl = `http://127.0.0.1:${server.address().port}/@stackline/lockfile/-/stackline-lockfile-${releaseVersion}.tgz`
     return json(response, {
       name: '@stackline/lockfile',
-      'dist-tags': { latest: '1.0.8' },
+      'dist-tags': { latest: releaseVersion },
       versions: {
-        '1.0.8': Object.assign({}, packageJson, {
+        [releaseVersion]: Object.assign({}, packageJson, {
           dist: { tarball: tarballUrl, shasum, integrity }
         })
       }
     })
   }
 
-  if (decoded === '/@stackline/lockfile/-/stackline-lockfile-1.0.8.tgz') {
+  if (decoded === '/@stackline/lockfile/-/stackline-lockfile-' + releaseVersion + '.tgz') {
     response.writeHead(200, {
       'content-type': 'application/octet-stream',
       'content-length': tarballBytes.length
@@ -95,7 +96,7 @@ async function aliasSmoke (name, command, args, registry) {
   fs.mkdirSync(directory)
   fs.writeFileSync(path.join(directory, 'package.json'), `${JSON.stringify({
     private: true,
-    dependencies: { lockfile: 'npm:@stackline/lockfile@1.0.8' }
+    dependencies: { lockfile: 'npm:@stackline/lockfile@' + releaseVersion }
   }, null, 2)}\n`)
   fs.writeFileSync(path.join(directory, '.npmrc'), `@stackline:registry=${registry}\n`)
   const install = await run(command, args, directory)
@@ -111,7 +112,7 @@ async function verifyNpmClosure (directory, dependencyKey) {
   assert.ok(!tree.problems || tree.problems.length === 0, `npm ls reports problems: ${JSON.stringify(tree.problems)}`)
   const rootDependency = tree.dependencies && tree.dependencies[dependencyKey]
   assert.ok(rootDependency, `${dependencyKey} is present in the production tree`)
-  assert.strictEqual(rootDependency.version, '1.0.8')
+  assert.strictEqual(rootDependency.version, releaseVersion)
   assert.strictEqual(rootDependency.dependencies['signal-exit'].version, '1.0.0')
 
   const audited = await run(npm, [

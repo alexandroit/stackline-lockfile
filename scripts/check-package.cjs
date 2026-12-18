@@ -3,12 +3,13 @@
 const assert = require('assert')
 const fs = require('fs')
 const path = require('path')
+const releaseVersion = require(path.resolve(__dirname, '..', 'package.json')).version
 
 const root = path.resolve(__dirname, '..')
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 
 assert.strictEqual(pkg.name, '@stackline/lockfile')
-assert.strictEqual(pkg.version, '1.0.8')
+assert.strictEqual(pkg.version, releaseVersion)
 assert.strictEqual(pkg.type, 'commonjs')
 assert.strictEqual(pkg.main, 'lockfile.js')
 assert.strictEqual(pkg.types, 'lockfile.d.ts')

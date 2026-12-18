@@ -3,6 +3,7 @@
 const assert = require('assert')
 const fs = require('fs')
 const path = require('path')
+const releaseVersion = require(path.resolve(__dirname, '..', 'package.json')).version
 const { pathToFileURL } = require('url')
 const mode = process.argv[2]
 
@@ -21,7 +22,7 @@ async function smoke (specifier) {
   const deepEntry = require(path.join(packageRoot, 'lockfile.js'))
   const metadata = require(path.join(packageRoot, 'package.json'))
   assert.strictEqual(metadata.name, '@stackline/lockfile')
-  assert.strictEqual(metadata.version, '1.0.8')
+  assert.strictEqual(metadata.version, releaseVersion)
   assert.strictEqual(deepEntry, lockfile)
   assert.strictEqual(fs.existsSync(path.join(packageRoot, 'lockfile.d.ts')), true)
   const imported = await import(pathToFileURL(path.join(packageRoot, 'lockfile.js')).href)
