@@ -10,9 +10,17 @@
 
 **[Documentation](https://alexandro.net/docs/vanilla/lockfile/)** | **[npm](https://www.npmjs.com/package/@stackline/lockfile)** | **[Issues](https://github.com/alexandroit/stackline-lockfile/issues)** | **[Repository](https://github.com/alexandroit/stackline-lockfile)**
 
-**Current package version:** `1.0.10`
+**Current package version:** `1.0.11`
 
 ---
+
+## What's new in 1.0.11
+
+Security maintenance release. The published runtime code and public API are unchanged.
+
+- Development and build dependencies moved to fixed releases: `brace-expansion` 5.1.6 (CVE-2026-102277), `cross-spawn` 7.1.2 (CVE-2026-137197, CVE-2026-137198), `fast-uri` 3.1.9 (CVE-2026-110095, CVE-2026-110180, CVE-2026-110306, CVE-2026-110725), `glob` 14.0.9 (CVE-2026-137196, CVE-2026-144291), `minimatch` 11.0.18 (CVE-2026-118764, CVE-2026-140006), `qs` 6.17.2 (CVE-2026-110816), `tar` 8.1.9 (CVE-2026-140118, CVE-2026-140119, CVE-2026-140234, CVE-2026-140235, CVE-2026-140236, CVE-2026-140237, CVE-2026-140238, CVE-2026-140239, CVE-2026-140240, CVE-2026-140242, CVE-2026-140244, CVE-2026-140245, CVE-2026-140246, CVE-2026-140247, CVE-2026-140248, CVE-2026-140249, CVE-2026-140250, CVE-2026-140251, CVE-2026-140252).
+- CI and release builds run on the Node.js 24.24.0 security release (Node.js 22 and 26 lanes moved to 22.24.0 and 26.15.1 where tested).
+- `npm audit` of the development install reports 10 vulnerabilities (previously 16).
 
 ## Why this package?
 
@@ -27,7 +35,7 @@ maintainers, or the upstream project.
 
 | Item | Value |
 | --- | --- |
-| Package | `@stackline/lockfile@1.0.10` |
+| Package | `@stackline/lockfile@1.0.11` |
 | Node.js runtime | `>=14.17` |
 | CommonJS / primary entry | `lockfile.js` |
 | Type declarations | `lockfile.d.ts` |
@@ -55,7 +63,7 @@ For new code, install and import the scoped package directly:
 ## Usage
 
 ```sh
-npm install @stackline/lockfile@1.0.10
+npm install @stackline/lockfile@1.0.11
 ```
 
 ```js
@@ -66,7 +74,7 @@ To keep an existing `require('lockfile')` unchanged, install the scoped
 package under the historical dependency key:
 
 ```sh
-npm install lockfile@npm:@stackline/lockfile@1.0.10
+npm install lockfile@npm:@stackline/lockfile@1.0.11
 ```
 
 The equivalent manifest entry is:
@@ -74,7 +82,7 @@ The equivalent manifest entry is:
 ```json
 {
   "dependencies": {
-    "lockfile": "npm:@stackline/lockfile@1.0.10"
+    "lockfile": "npm:@stackline/lockfile@1.0.11"
   }
 }
 ```
